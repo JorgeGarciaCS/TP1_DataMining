@@ -13,22 +13,24 @@ from src import config as C
 from src.data import load_train, sha256_file
 from src.models import make_model
 
-VERSION = "0.1-tp1"
+VERSION = "0.1-tp1"       # modelo del Trabajo Parcial (se conserva, no se sobrescribe)
+VERSION_TF1 = "1.0-tf1"   # modelo del Trabajo Final
 
 
-def model_paths(name):
-    stem = f"dropout_{name}_v{VERSION}"
+def model_paths(name, version=VERSION):
+    stem = f"dropout_{name}_v{version}"
     return C.MODELS_DIR / f"{stem}.joblib", C.MODELS_DIR / f"{stem}.json"
 
 
-def train_and_save(name: str, threshold: float, cv_summary: dict, extra: dict | None = None):
+def train_and_save(name: str, threshold: float, cv_summary: dict, extra: dict | None = None,
+                   version: str = VERSION):
     X, y, _ = load_train()
     pipe = make_model(name).fit(X.drop(columns=[C.ID_COL]), y)
     C.MODELS_DIR.mkdir(exist_ok=True)
-    pkl, meta_path = model_paths(name)
+    pkl, meta_path = model_paths(name, version)
     joblib.dump(pipe, pkl)
     meta = {
-        "modelo": name, "version": VERSION, "fecha_entrenamiento": dt.datetime.now().isoformat(timespec="seconds"),
+        "modelo": name, "version": version, "fecha_entrenamiento": dt.datetime.now().isoformat(timespec="seconds"),
         "semilla": C.SEED, "umbral_decision": threshold, "clase_positiva": "Dropout (1)",
         "momento_prediccion": "fin del 1.er semestre (sin variables del 2.º semestre)",
         "n_train": int(len(y)), "prevalencia_train": float(y.mean()),

@@ -1,0 +1,14 @@
+{
+ "k": 3,
+ "nombres": {
+  "0": "Avance completo — mayores/nocturno",
+  "1": "Sin avance académico — con problemas de pago",
+  "2": "Avance completo"
+ },
+ "pca_varianza_explicada": [
+  0.2210173641201737,
+  0.16904660580509348
+ ],
+ "silhouette_k": 0.2271521258183237,
+ "estabilidad_ARI_k": 0.9893791006513694
+}

@@ -1,9 +1,17 @@
-"""Baselines y modelos preliminares (sin tuning pesado; Optuna queda para el TF1)."""
+"""Baselines y modelos (TP1) + modelos ajustados con Optuna (TF1).
+
+Los modelos `*_tuned` leen sus hiperparámetros de `models/best_params_tf1.json`, que escribe
+`src.experiments` tras la búsqueda con CV interna. `make_model(name, params=...)` permite a Optuna
+construir el mismo pipeline con parámetros candidatos.
+"""
+import json
+
 import numpy as np
 from sklearn.base import BaseEstimator, ClassifierMixin
 from sklearn.dummy import DummyClassifier
-from sklearn.ensemble import HistGradientBoostingClassifier, RandomForestClassifier
-from sklearn.linear_model import LogisticRegressionCV
+from sklearn.ensemble import (HistGradientBoostingClassifier, RandomForestClassifier,
+                              VotingClassifier)
+from sklearn.linear_model import LogisticRegression, LogisticRegressionCV
 
 from src import config as C
 from src.pipelines.preprocessor import build_pipeline, n_categorical
@@ -30,21 +38,41 @@ class ApprovedZeroRule(BaseEstimator, ClassifierMixin):
         return (self.predict_proba(X)[:, 1] >= 0.5).astype(int)
 
 
-def make_model(name: str, drop=(), add_flags=True):
-    """Fábrica de estimadores. Mismos objetos para CV, ablación y modelo final.
+def load_best_params() -> dict:
+    if not C.BEST_PARAMS.exists():
+        raise FileNotFoundError(f"{C.BEST_PARAMS} no existe: ejecute primero `python -m src.experiments --tune`")
+    return json.loads(C.BEST_PARAMS.read_text(encoding="utf-8"))
 
-    Decisión ADR-07: sin class_weight. El desbalance (≈32 % Dropout) se maneja con la métrica
-    (PR-AUC) y con el umbral elegido en OOF; así las probabilidades quedan calibradas (Brier).
+
+def _logreg_tuned(p, drop, add_flags):
+    m = LogisticRegression(solver="saga", penalty="elasticnet", C=p["C"], l1_ratio=p["l1_ratio"],
+                           class_weight=p.get("class_weight"), max_iter=20000, tol=1e-4,
+                           random_state=C.SEED)
+    return build_pipeline(m, "linear", drop, add_flags)
+
+
+def _hgb_tuned(p, drop, add_flags):
+    m = HistGradientBoostingClassifier(
+        learning_rate=p["learning_rate"], max_iter=p["max_iter"], max_leaf_nodes=p["max_leaf_nodes"],
+        min_samples_leaf=p["min_samples_leaf"], l2_regularization=p["l2_regularization"],
+        max_features=p.get("max_features", 1.0), class_weight=p.get("class_weight"),
+        early_stopping=False, categorical_features=list(range(n_categorical(drop))), random_state=C.SEED)
+    return build_pipeline(m, "tree", drop, add_flags)
+
+
+def make_model(name: str, drop=(), add_flags=True, params: dict | None = None):
+    """Fábrica de estimadores. Mismos objetos para CV, ablación, modelo final y app.
+
+    ADR-07 (TP1): sin class_weight por defecto; en TF1 Optuna puede activarlo y se reporta el Brier.
     """
     s = C.SEED
-    if name == "dummy_prior":      # predice la prevalencia de train: referencia de PR-AUC y Brier
+    if name == "dummy_prior":
         return DummyClassifier(strategy="prior")
-    if name == "dummy_todos_dropout":  # alerta a todos: referencia de recall=1 / F1
+    if name == "dummy_todos_dropout":
         return DummyClassifier(strategy="constant", constant=1)
     if name == "regla_aprobadas0":
         return ApprovedZeroRule()
-    if name == "logreg":
-        # Grilla pequeña de C (regularización L2) con CV interna -> CV anidada dentro de cada fold
+    if name == "logreg":  # modelo del TP1 (v0.1)
         m = LogisticRegressionCV(Cs=[0.01, 0.1, 1.0, 10.0], cv=5, scoring="average_precision",
                                  max_iter=5000, n_jobs=1)
         return build_pipeline(m, "linear", drop, add_flags)
@@ -58,10 +86,21 @@ def make_model(name: str, drop=(), add_flags=True):
                                            categorical_features=list(range(n_categorical(drop))),
                                            random_state=s)
         return build_pipeline(m, "tree", drop, add_flags)
+    # ---------------------------------------------------------------- TF1
+    if name == "logreg_tuned":
+        return _logreg_tuned(params or load_best_params()["logreg_tuned"], drop, add_flags)
+    if name == "hgb_tuned":
+        return _hgb_tuned(params or load_best_params()["hgb_tuned"], drop, add_flags)
+    if name == "ensemble_lr_hgb":
+        # Promedio de probabilidades (soft voting) de los dos modelos ajustados: familias distintas
+        # (lineal vs árboles) => errores parcialmente no correlacionados.
+        return VotingClassifier([("lr", make_model("logreg_tuned", drop, add_flags)),
+                                 ("hgb", make_model("hgb_tuned", drop, add_flags))], voting="soft")
     raise ValueError(name)
 
 
 BASELINES = ["dummy_prior", "dummy_todos_dropout", "regla_aprobadas0"]
 MODELS = ["logreg", "random_forest", "hist_gb"]
+TF1_MODELS = ["logreg_tuned", "hgb_tuned", "ensemble_lr_hgb"]
 # Orden de preferencia por simplicidad/interpretabilidad si no hay diferencia real (ADR-08)
-SIMPLICITY_ORDER = ["logreg", "random_forest", "hist_gb"]
+SIMPLICITY_ORDER = ["logreg", "logreg_tuned", "random_forest", "hist_gb", "hgb_tuned", "ensemble_lr_hgb"]

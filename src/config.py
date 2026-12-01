@@ -66,3 +66,14 @@ SENSITIVE_COLS = ["Gender", "Nacionality", "Marital status", "Scholarship holder
 # Variables derivadas creadas DENTRO del pipeline (features.FirstSemesterFeatures)
 FLAG_NO_EVAL = "sin_evaluaciones_1s"
 FLAG_NO_APPROVED = "sin_aprobadas_1s"
+
+# ---------------------------------------------------------------- TF1
+TF1_DIR = REPORTS_DIR / "tf1"                     # tablas/figuras/JSON del Trabajo Final
+TF1_FIG = TF1_DIR / "figures"
+BEST_PARAMS = MODELS_DIR / "best_params_tf1.json"  # hiperparámetros elegidos por Optuna (inner CV)
+MLFLOW_URI = f"sqlite:///{(ROOT / 'mlflow.db').as_posix()}"   # tracking local en un solo archivo
+MLFLOW_ARTIFACTS = (ROOT / "mlartifacts").as_uri()
+MLFLOW_EXPERIMENT = "TF1_dropout_1er_semestre"
+TEST_LOG_TF1 = REPORTS_DIR / "test_evaluation_log_tf1.json"
+INNER_CV_SEED = 2026   # semilla distinta a la de la CV externa 5x5 (selección != evaluación)
+MIN_RECALL = 0.85      # política de umbral (ADR-09): máxima precisión con recall OOF >= 0.85

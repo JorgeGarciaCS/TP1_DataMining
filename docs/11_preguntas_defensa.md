@@ -35,3 +35,43 @@ Con las métricas de test, de cada 100 estudiantes evaluados, el sistema levanta
 
 **12. ¿Por qué afirman que los folds "subestiman la incertidumbre"?**
 Basado en Varoquaux (2018), calcular la desviación estándar entre los resultados de los K folds asume independencia entre ellos, pero sus conjuntos de entrenamiento están altísimamente solapados (correlacionados). Para decisiones comparativas formales (saber si un modelo le gana a otro), usamos diferencias pareadas evaluadas mediante Bootstrap.
+
+---
+
+# Preguntas de Defensa (TF1)
+
+**T1. Si el ensamble tuvo mayor PR-AUC, ¿por qué no lo eligieron?**
+Porque la regla de selección (ADR-08) se fijó antes de ver resultados: un modelo más complejo solo desplaza a uno más simple si la diferencia
+supera la variabilidad entre folds. El ensamble ganó por +0.004 por fold con sd 0.004; la sd del PR-AUC entre folds es 0.018. Ganar 0.5 puntos
+no compensa perder simplicidad, calibración y explicaciones rápidas en la app. Elegir el mayor promedio sería sobreajustar a la validación.
+
+**T2. ¿Optuna sirvió de algo si la métrica casi no cambió?**
+Sí: es evidencia de que no hay mejoras fáciles por hiperparámetros (la logística llega a su meseta en ~10 trials, HGB en ~25). Además produjo un
+modelo más parsimonioso (elastic-net anula 17 de 102 coeficientes). Un resultado nulo bien medido también es un resultado.
+
+**T3. ¿No hay fuga al buscar hiperparámetros con los mismos datos con los que comparan?**
+Mitigada: la búsqueda usa una CV interna con otra semilla y la comparación usa la CV 5x5 del TP1; el test no participa. Queda un optimismo residual
+pequeño (mismos alumnos); por eso confirmamos en test: 0.875, dentro del rango de la CV (0.862 ± 0.019).
+
+**T4. ¿Por qué evaluaron el test dos veces?**
+Una por etapa, con modelo y umbral fijados antes. Ninguna decisión del TF1 usó el test. Ambos registros están separados y se verifican bit a bit (`--verify`).
+
+**T5. ¿Por qué K-Means y no otra técnica? ¿Para qué sirvió?**
+Necesitábamos pocos perfiles estables y legibles: k = 3 tiene la mejor silhouette (0.227) y ARI 0.99 entre semillas. Sirvió para descubrir que el modelo
+pierde al 50 % de los desertores del perfil "avance completo" y para describir al alumno en la app. Como variable del modelo no aportó (lo probamos y lo descartamos).
+
+**T6. ¿Qué dice SHAP y cuánto se puede confiar?**
+Domina el número de unidades aprobadas, luego pensión al día, inscritas, carrera y nota. Coincide con la permutación (Spearman 0.86). Precauciones:
+variables del 1S correlacionadas se reparten el crédito; "inscritas" sube el riesgo solo a igualdad de aprobadas; el desempleo es un efecto cohorte (10 valores).
+
+**T7. ¿Cuál es el error más importante del modelo?**
+Los desertores con buen 1.er semestre: 52 % de los FN aprobó todo y 99 % tenía la pensión al día. Nada en los datos anticipa su salida. Es un límite de la información.
+
+**T8. ¿Los falsos positivos son un problema?**
+Menos de lo que parece: el 59 % son alumnos *Enrolled* (no se graduaron a tiempo). Para una tutoría preventiva, alertarlos tiene sentido.
+
+**T9. ¿Qué pasa si la demo falla?**
+La app corre 100 % offline (no depende de la API ni de internet). Plan B: notebook 08, que usa la misma capa de inferencia, y capturas en la presentación.
+
+**T10. ¿Cómo sabemos que la app usa el mismo modelo que evaluaron?**
+La app carga el `.joblib` cuyo hash está en el registro de test; un test (`test_same_result_as_serialized_pipeline`) compara sus probabilidades con las del pipeline.

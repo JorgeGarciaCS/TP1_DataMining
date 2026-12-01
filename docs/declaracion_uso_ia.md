@@ -1,25 +1,20 @@
-# Declaración de Uso de IA
+# Declaración de uso de IA generativa
 
-De acuerdo con las políticas del curso CC209 Data Mining Tools, declaramos el uso de herramientas de Inteligencia Artificial (IA) en el desarrollo de este Trabajo Parcial (TP1).
+De acuerdo con la sección 10 del enunciado del Proyecto Integrador (CC209), declaramos el uso de herramientas de IA generativa.
 
-## Herramientas Utilizadas
-- **Claude 3.5 Sonnet / Gemini 1.5 Pro / GPT-4o**: Como pair programmers integrados al entorno (Antigravity).
+## TP1 (semanas 1-7)
+- **Herramientas:** asistentes de código integrados al entorno Antigravity (modelos Claude y Gemini).
+- **Uso:** convertir la rúbrica en checklist, revisión crítica iterativa ("jueces"), búsqueda y verificación de referencias, refactorización a
+  Pipelines de scikit-learn, código de CV/bootstrap y tests de fuga de datos.
 
-## Fases y Aplicación
-1. **Fase A (Exploración y Rúbrica)**:
-   - Resumen del material de clase y syllabus para abstraer convenciones.
-   - Conversión de la rúbrica en un checklist de evidencias verificables (`docs/02_checklist_rubrica.md`).
-2. **Fase B (Definición del Problema)**:
-   - Búsqueda y validación de fuentes bibliográficas (DOI, referenciación cruzada).
-   - Estructuración del Datasheet for Datasets (Gebru et al., 2021).
-3. **Fase C.1 - C.2 (EDA y Calidad)**:
-   - Análisis crítico iterativo (rol de "Abogado del Diablo" y jueces de calidad) para validar desbalance y reglas lógicas (ej. la relación entre `grade == 0` y `evaluations == 0`).
-   - Refactorización de código en notebooks (`nbconvert` para automatización).
-4. **Fase C.3 - C.5 (Leakage, Pipeline, Modelos)**:
-   - Detección sistemática de leakage (basado en Kapoor & Narayanan, 2023).
-   - Generación de scripts de Python (`src/data.py`, `src/features.py`, `src/pipelines/preprocessor.py`, `src/evaluation.py`, `src/models.py`) implementando Pipelines de scikit-learn con validación cruzada anidada y estratificada.
-   - Creación de código para intervalos de confianza bootstrap y métricas pareadas.
-   - Redacción de pruebas unitarias (`pytest`) para certificar aislamiento del conjunto de test.
+## TF1 (semanas 8-15)
+- **Herramientas:** Claude (Anthropic) y Gemini en Antigravity.
+- **Uso significativo:** implementación de la experimentación con Optuna/MLflow (`src/experiments.py`), clustering (`src/clustering.py`,
+  `src/profiles.py`), interpretabilidad (`src/interpret.py`), análisis de errores (`src/error_analysis.py`), capa de inferencia, app Streamlit,
+  API FastAPI, Dockerfile, tests de inferencia/API, generación de notebooks, borradores de la documentación y de la presentación.
+- **Qué hizo el grupo:** definió el problema, las preguntas y las reglas de decisión (ADR-08, ADR-09) antes de ver resultados; revisó y ejecutó
+  el código; contrastó cada cifra de los documentos con los archivos de `reports/` y los notebooks ejecutados; decidió qué conclusiones sostener.
 
-## Justificación
-La IA no se utilizó para inventar datos o tomar decisiones sin supervisión; por el contrario, cada línea de código escrita o sugerida fue revisada, ejecutada y verificada contra el dataset original para garantizar la trazabilidad y la **reproducibilidad total**.
+## Compromiso
+Toda cifra reportada sale de un archivo generado por el código del repositorio (`reports/`, `notebooks/`, `mlflow.db`) y puede reproducirse con
+`python -m src.run_tf1`. El grupo es responsable de poder explicar y defender cada decisión y conclusión (ver `docs/11_preguntas_defensa.md`).

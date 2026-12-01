@@ -1,0 +1,21 @@
+,,row_id,p,Target,perfil,Curricular units 1st sem (enrolled),Curricular units 1st sem (evaluations),Curricular units 1st sem (approved),Curricular units 1st sem (grade),Tuition fees up to date,Debtor,Scholarship holder,Age at enrollment,Admission grade,Daytime/evening attendance
+FN_mas_lejanos,835,4244,0.00222728408777412,Dropout,Avance completo,12,13,12,12.333333333333334,1,0,0,19,154.6,1
+FN_mas_lejanos,397,2001,0.012119214914762826,Dropout,Avance completo,6,6,6,13.833333333333334,1,0,1,18,137.8,1
+FN_mas_lejanos,332,1648,0.030277668929591415,Dropout,Avance completo,7,10,7,12.9,1,0,0,18,127.6,1
+FN_mas_lejanos,44,251,0.03184153174902858,Dropout,Avance completo,6,6,6,15.0,1,0,1,18,127.2,1
+FN_mas_lejanos,200,1100,0.03186944486264329,Dropout,Avance completo,5,14,4,14.25,1,0,0,22,126.2,1
+FN_mas_lejanos,192,1056,0.03217254567294259,Dropout,Avance completo,7,7,7,12.495714285714286,1,0,1,19,126.1,1
+FN_mas_lejanos,510,2514,0.03909664966469636,Dropout,Avance completo,6,6,6,13.333333333333334,1,0,0,19,122.5,1
+FN_mas_lejanos,371,1851,0.04603594577861221,Dropout,Avance completo,5,12,5,13.285714285714286,1,0,0,18,133.0,1
+FN_mas_lejanos,454,2251,0.048694177405626295,Dropout,Avance completo — mayores/nocturno,13,16,10,11.454545454545457,1,0,0,25,133.9,1
+FN_mas_lejanos,722,3693,0.05003785035394556,Dropout,Avance completo,5,9,5,12.6,1,0,1,19,123.3,1
+FP_mas_seguros,496,2447,0.994350869822767,Graduate,Avance completo — mayores/nocturno,11,12,2,15.0,1,0,0,53,156.5,1
+FP_mas_seguros,498,2450,0.9109428898316781,Enrolled,Sin avance académico — con problemas de pago,0,0,0,0.0,0,1,0,18,118.1,1
+FP_mas_seguros,701,3583,0.901837191983516,Enrolled,Sin avance académico — con problemas de pago,5,8,4,12.5,0,1,0,19,115.5,1
+FP_mas_seguros,345,1717,0.9008973773092245,Enrolled,Avance completo — mayores/nocturno,8,16,1,10.0,1,0,1,33,130.0,1
+FP_mas_seguros,659,3341,0.8932971933986378,Enrolled,Sin avance académico — con problemas de pago,6,7,5,12.4,0,1,0,20,123.0,1
+FP_mas_seguros,883,4413,0.8142205315962607,Enrolled,Avance completo,10,13,5,11.6,1,0,0,25,121.2,1
+FP_mas_seguros,153,885,0.8129211772387599,Graduate,Avance completo — mayores/nocturno,10,11,10,12.2,1,0,0,34,122.0,1
+FP_mas_seguros,306,1568,0.7641945237428701,Enrolled,Sin avance académico — con problemas de pago,7,11,0,0.0,1,1,0,19,137.0,1
+FP_mas_seguros,711,3637,0.7573502556456184,Enrolled,Avance completo — mayores/nocturno,7,7,7,12.857142857142858,0,1,0,33,108.0,1
+FP_mas_seguros,702,3590,0.7338117489391193,Enrolled,Sin avance académico — con problemas de pago,5,6,0,0.0,1,0,0,19,116.7,1

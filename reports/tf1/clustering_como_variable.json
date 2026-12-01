@@ -1,0 +1,15 @@
+{
+ "base": "logreg_tuned",
+ "k": 3,
+ "pr_auc_con_cluster": 0.8614245907577271,
+ "pr_auc_base": 0.8615205490875225,
+ "dif_oof": 0.00014814871737101054,
+ "ic95": [
+  -0.0006250708118353931,
+  0.0009505687997640116
+ ],
+ "dif_folds_media": -9.595832979516938e-05,
+ "dif_folds_sd": 0.0010053764510472112,
+ "folds_gana_cluster": 15,
+ "conclusion": "no aporta (se descarta como variable)"
+}

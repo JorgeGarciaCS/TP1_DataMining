@@ -1,0 +1,103 @@
+{
+ "modelo": "logreg_tuned",
+ "version": "1.0-tf1",
+ "fecha_entrenamiento": "2026-11-30T21:59:03",
+ "semilla": 42,
+ "umbral_decision": 0.24072543496981172,
+ "clase_positiva": "Dropout (1)",
+ "momento_prediccion": "fin del 1.er semestre (sin variables del 2.º semestre)",
+ "n_train": 3539,
+ "prevalencia_train": 0.3212771969482905,
+ "features_entrada": [
+  "Marital status",
+  "Application mode",
+  "Application order",
+  "Course",
+  "Daytime/evening attendance",
+  "Previous qualification",
+  "Previous qualification (grade)",
+  "Nacionality",
+  "Mother's qualification",
+  "Father's qualification",
+  "Mother's occupation",
+  "Father's occupation",
+  "Admission grade",
+  "Displaced",
+  "Educational special needs",
+  "Debtor",
+  "Tuition fees up to date",
+  "Gender",
+  "Scholarship holder",
+  "Age at enrollment",
+  "International",
+  "Curricular units 1st sem (credited)",
+  "Curricular units 1st sem (enrolled)",
+  "Curricular units 1st sem (evaluations)",
+  "Curricular units 1st sem (approved)",
+  "Curricular units 1st sem (grade)",
+  "Curricular units 1st sem (without evaluations)",
+  "Unemployment rate",
+  "Inflation rate",
+  "GDP"
+ ],
+ "train_sha256": "6ec61567e6a2c3ae50f2686bc651df8a088904c9768b89ffc3475800a65c95db",
+ "raw_sha256": "3ef126de5cefff26eb11fbb4237f1a1401cb64b488e2f1d598c23cedeb4c45ae",
+ "modelo_sha256": "51d826bdeb82aa471ff482711245cd1272a543aeade23f7d6a856d95c7bc6081",
+ "versiones": {
+  "python": "3.11.15",
+  "sklearn": "1.4.0",
+  "pandas": "2.2.0",
+  "numpy": "1.26.4",
+  "scipy": "1.13.1",
+  "joblib": "1.4.2"
+ },
+ "cv": {
+  "pr_auc_media": 0.8615205490875225,
+  "pr_auc_sd": 0.01856036772481259,
+  "roc_auc_media": 0.9040858205224075,
+  "roc_auc_sd": 0.015657460681303765,
+  "brier_media": 0.10421472734042427,
+  "brier_sd": 0.008082775086104148,
+  "f1@0.5_media": 0.7628807006701571,
+  "f1@0.5_sd": 0.024905304542727158
+ },
+ "seleccion": "CV repetida 5x5 + bootstrap pareado (ADR-08); umbral en OOF (ADR-09)",
+ "politica_umbral": "max precisión con recall OOF >= 0.85",
+ "punto_operacion_oof": {
+  "umbral": 0.24072543496981172,
+  "recall": 0.851363236587511,
+  "precision": 0.6759776536312849,
+  "f1": 0.753600622810432,
+  "TP": 968,
+  "FP": 464,
+  "FN": 169,
+  "TN": 1938,
+  "alertas_por_100_alumnos": 40.463407742300085
+ },
+ "hiperparametros": {
+  "C": 0.9727879083450457,
+  "l1_ratio": 0.7484215939144474,
+  "class_weight": null
+ },
+ "modelo_tp1": "logreg v0.1-tp1",
+ "test": {
+  "pr_auc": [
+   0.8750527287290915,
+   0.8409198069988686,
+   0.9049374144225811
+  ],
+  "roc_auc": [
+   0.9150711255888073,
+   0.8918867481787232,
+   0.9364373592342256
+  ],
+  "brier": [
+   0.0970642216676327,
+   0.08415813856251937,
+   0.11053790269100107
+  ],
+  "recall": 0.8626760563380281,
+  "precision": 0.6862745098039216,
+  "fuente": "reports/test_evaluation_log_tf1.json"
+ }
+}

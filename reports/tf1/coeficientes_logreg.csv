@@ -1,0 +1,103 @@
+,coef_estandarizado
+Tuition fees up to date,-2.3797594894138916
+Curricular units 1st sem (approved),-2.3266071513535462
+Father's occupation_infrequent_sklearn,-2.1763795189287576
+Course_171,-1.9312654257085187
+sin_evaluaciones_1s,1.6944600354704094
+Course_9853,1.3800487773576788
+Mother's qualification_34,1.3192765765345202
+Course_9130,1.0153160495861493
+Father's occupation_90,0.9765783315291876
+Curricular units 1st sem (enrolled),0.9703751017595377
+Mother's qualification_4,-0.9601823887922832
+Mother's occupation_0,0.8781478233920492
+Course_9254,0.7424398458123675
+Application mode_infrequent_sklearn,-0.7285790060532238
+Father's qualification_34,0.7244487372532507
+Debtor,0.7196986432543575
+Application mode_43,-0.6882116197370631
+Father's occupation_6,-0.6701795697808589
+Course_9556,0.6508960994081991
+Application mode_44,-0.6329403597474047
+Course_8014,-0.603195427802855
+Curricular units 1st sem (credited),0.5827658695485701
+Scholarship holder,-0.5133755849717315
+Course_9238,-0.49541179386431017
+Gender,0.48354262537000375
+Mother's qualification_infrequent_sklearn,0.4661690210988374
+Father's qualification_2,0.4638323489877847
+Course_9003,-0.4289369337829824
+Course_9773,0.4243620514565514
+Marital status_1,0.38402492612212297
+Unemployment rate,0.36081995009697004
+Father's occupation_4,0.3436216446401394
+Mother's occupation_9,-0.33904266340058414
+Application mode_7,0.338071688797215
+Age at enrollment,0.30003065207321244
+Application mode_1,-0.2952368201735485
+Displaced,0.2909982950875986
+Mother's occupation_3,-0.28597061425539944
+Mother's qualification_2,-0.28023983079725173
+sin_aprobadas_1s,-0.27658410701512415
+Mother's qualification_37,0.27219893439067155
+Father's occupation_9,0.27113262647446496
+Father's qualification_infrequent_sklearn,0.2518235624583428
+Father's occupation_5,-0.22276021117715478
+Mother's qualification_19,-0.21431884733952514
+Curricular units 1st sem (grade),-0.21177589022078586
+Course_9147,-0.19834939057853967
+Father's occupation_2,-0.19103553554465963
+Marital status_4,-0.18911602227438462
+Course_9119,-0.18479743470912885
+Mother's occupation_90,0.18093371977493747
+Nacionality_1,0.14967867175991767
+Father's qualification_19,-0.1486366497775773
+Curricular units 1st sem (evaluations),-0.1399772715658577
+Application mode_39,0.13685195139203465
+Mother's occupation_6,-0.13604248723868673
+Application mode_18,0.13196250058142253
+Course_9991,0.12216290278008612
+Course_9085,-0.11654961852297524
+Father's qualification_3,-0.11123383967435241
+Course_9500,-0.10949425853295579
+Curricular units 1st sem (without evaluations),-0.10646786626322108
+Previous qualification (grade),0.10565323836272204
+Course_9670,0.10508902834161425
+Educational special needs,0.09889023938600079
+Previous qualification_3,0.09388544441114481
+Mother's occupation_infrequent_sklearn,0.09255455483871122
+Application order,0.08836004310766318
+GDP,0.08358426920327937
+Application mode_42,0.08271172599181098
+Father's occupation_10,0.08029655929299154
+Previous qualification_1,-0.06744876906540315
+Mother's occupation_4,-0.06575529273408101
+Previous qualification_39,-0.0644857039226916
+Admission grade,-0.059605019093482314
+Inflation rate,-0.05883929918002359
+Mother's occupation_5,0.05620454101878656
+Father's qualification_38,-0.0437298826383946
+Mother's qualification_3,-0.039539572177751975
+Father's occupation_1,0.03816425821502702
+Father's occupation_8,-0.03395885500447842
+Father's qualification_37,-0.025102750043993136
+Mother's qualification_38,0.023961055455684256
+Father's occupation_3,0.022753747988479234
+Application mode_17,0.012101790236536196
+Course_infrequent_sklearn,0.0
+Father's qualification_1,0.0
+Nacionality_infrequent_sklearn,0.0
+Previous qualification_19,0.0
+Previous qualification_infrequent_sklearn,0.0
+Mother's qualification_1,0.0
+Daytime/evening attendance,0.0
+Course_9070,0.0
+Mother's occupation_1,0.0
+Father's occupation_0,0.0
+Mother's occupation_7,0.0
+Mother's occupation_2,0.0
+Application mode_51,0.0
+Father's occupation_7,0.0
+Marital status_infrequent_sklearn,0.0
+Marital status_2,0.0
+International,0.0

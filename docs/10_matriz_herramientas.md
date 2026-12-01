@@ -1,13 +1,19 @@
-# Matriz de Herramientas (Decisiones)
+# Matriz de decisiones de herramientas (versión TF1)
 
-| Etapa | Herramienta | Decisión TP1 | Alternativa | Motivo (Evidencia) | Pendiente TF1 |
-| :--- | :--- | :--- | :--- | :--- | :--- |
-| EDA & Visualización | `pandas`, `seaborn` | Aprobada | `plotly` | Rápido análisis estático en notebooks. | No. Se podría usar `plotly` para interactividad en Streamlit. |
-| Gestión de Entornos | `pip` + `requirements.txt` | Aprobada | `poetry` / `conda` | Menos fricción inicial; reproducible con versiones exactas. | Posible paso a `uv` o `poetry` si crecen las dependencias. |
-| Seguimiento de Modelos | Archivos JSON | Manual (.json, .joblib) | `mlflow` | Simplicidad en TP1. Bloqueo de reescritura implementado a mano en `evaluate_test.py`. | **Sí**. Implementación de servidor local `mlflow` para tracking. |
-| Preprocesamiento | Scikit-Learn Pipelines | Aprobada | `pandas` apply / `Feature-engine` | Previene categóricamente el data leakage temporal aislando `fit` en cada iteración de `KFold`. | No. Seguir con Pipelines. |
-| Selección de Modelos | CV Stratified 5x5 | Aprobada | Train-Validation-Test (holdout simple) | Dataset ruidoso; 1 hold-out tiene mucha varianza. Bootstrap pareado confirmó la significancia. | Búsqueda bayesiana de hiperparámetros (`Optuna`). |
-| Algoritmo | `LogisticRegressionCV` | Aprobada (Ganador) | Ensambles (RF, HGB) | Resultó el mejor en OOF frente a los árboles gracias al tratamiento OHE de alta cardinalidad. | Probar LightGBM o XGBoost con Optuna. |
-| Interpretabilidad | Coeficientes Lineales / Importancias | Básico | `SHAP` | Suficiente para baseline. | **Sí**. Explicabilidad local con SHAP values. |
-| Servidor / API | N/A | No aplica en TP1 | `FastAPI` | El TP1 finaliza en la validación de test offline. | **Sí**. Exponer el modelo final en un endpoint. |
-| Interfaz Gráfica | N/A | No aplica en TP1 | `Streamlit` | El TP1 es 100% código/notebooks. | **Sí**. Subir un CSV de estudiantes simulado. |
+Formato del enunciado (sección 6). El criterio no es usar más herramientas, sino que cada una resuelva una necesidad concreta del problema.
+
+| Necesidad | Herramienta elegida | Alternativa considerada | Justificación |
+| :--- | :--- | :--- | :--- |
+| **EDA** | `pandas` + `seaborn`/`matplotlib` en notebooks guiados por 8 preguntas | `ydata-profiling`, `plotly` | El enunciado penaliza el EDA automático: los reportes automáticos generan cientos de gráficos sin pregunta. Con 3 539 filas y 30 variables, gráficos estáticos con interpretación bastan. |
+| **Preparación** | `Pipeline` + `ColumnTransformer` + transformador propio `FirstSemesterFeatures` | `pandas` manual antes del split; `feature-engine` | Garantiza que imputación/escalado/codificación se ajusten solo en el fold de entrenamiento (anti-fuga, verificado con tests) y que la app use exactamente las mismas transformaciones. `feature-engine` no aporta nada que sklearn no tenga aquí. |
+| **Codificación de nominales** | OHE con `min_frequency=0.01` (lineal) / Ordinal + soporte categórico nativo (HGB) | Target encoding | Target encoding introduce fuga si no se anida y complica la interpretación; con ≤ 17 categorías frecuentes por variable el OHE es manejable. |
+| **Modelamiento** | Regresión logística elastic-net (final); HGB y ensamble como candidatos | XGBoost/LightGBM, RF | HGB de sklearn es la misma familia que LightGBM (histogramas) sin dependencia extra; RF fue el peor en el TP1. La logística empata con el ensamble dentro de la variabilidad y es más interpretable y calibrada. |
+| **Experimentación** | `optuna` (TPE) + CV repetida 5x5 pareada + bootstrap | `GridSearchCV`/`RandomizedSearchCV` | El espacio de HGB tiene 7 hiperparámetros: una grilla sería inviable; TPE converge en ~25 trials. La CV 5x5 pareada permite decir si una diferencia es real, no solo cuál promedio es mayor. |
+| **Seguimiento de experimentos** | `mlflow` con backend SQLite (`mlflow.db`) | JSON/CSV manuales (TP1), Weights & Biases | Un solo archivo versionable, funciona offline y se explora con `mlflow ui`. W&B requiere cuenta y conexión. |
+| **Técnica adicional** | K-Means + PCA (perfiles) | UMAP, DBSCAN, Gaussian Mixture | Se necesitaban pocos perfiles interpretables y estables para segmentar errores; K-Means con k = 3 es estable (ARI 0.99). PCA basta para visualizar (39 % de varianza en 2D); UMAP distorsiona distancias y agrega dependencia. DBSCAN no da segmentos utilizables con silhouette ≈ 0.2. |
+| **Interpretabilidad** | `shap` (Permutation explainer sobre variables originales) + importancia por permutación + coeficientes | LIME; SHAP Linear sobre variables transformadas | Explicar en las 30 variables originales (no en 102 columnas OHE) es lo que entiende un tutor; el explainer por permutación sirve para cualquier pipeline. Se contrasta con permutación porque SHAP con masker independiente sufre con variables correlacionadas. |
+| **Despliegue (interfaz)** | `streamlit` | Gradio, Dash | Formulario + carga de CSV + gráfico en ~200 líneas de Python; corre offline (plan de contingencia de la demo). |
+| **Despliegue (servicio)** | `fastapi` + `uvicorn` | Flask | Validación de entrada y documentación OpenAPI (`/docs`) automáticas; probado con `TestClient` en `pytest`. |
+| **Empaquetado** | `Dockerfile` + `docker-compose` (opcional) | Despliegue en la nube | El enunciado no exige infraestructura de producción; Docker asegura que la demo corra igual en otra PC sin depender de internet en la exposición. |
+| **Entorno** | `pip` + `requirements.txt` con versiones fijas | `poetry`, `conda` | Menor fricción para el grupo; versiones fijas reproducen el TP1 bit a bit (verificado con `evaluate_test --verify`). |
+| **Calidad del código** | `pytest` (fuga de datos + inferencia/API) | — | Los tests protegen las dos garantías clave: sin fuga y la app usa el mismo pipeline que se evaluó. |
