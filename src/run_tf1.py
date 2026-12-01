@@ -37,6 +37,7 @@ def main():
     sh("src.add_test_to_meta")
     sh("src.interpret")
     sh("src.error_analysis")
+    sh("src.contexto_app")   # copia cifras ya calculadas a models/contexto_app.json (lo lee la app)
     if not a.skip_notebooks:
         sh("src.generate_notebooks")
 
