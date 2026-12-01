@@ -1,0 +1,16 @@
+# Tema de la app: misma paleta que la presentación del TF1 (la app y las diapositivas se ven como un solo producto).
+[theme]
+primaryColor = "#D9622B"
+backgroundColor = "#F7F6F1"
+secondaryBackgroundColor = "#E8EDF4"
+textColor = "#13233F"
+font = "sans serif"
+
+[client]
+toolbarMode = "minimal"   # sin el botón "Deploy": la app corre local y sin internet
+
+[server]
+enableStaticServing = true   # sirve app/static/ (fuentes IBM Plex) sin depender de internet
+
+[browser]
+gatherUsageStats = false

@@ -5,6 +5,7 @@ data/interim
 data/processed
 notebooks
 reports
+!reports/tf1/figures/calibracion.png
 mlartifacts
 mlflow.db
 mlruns
