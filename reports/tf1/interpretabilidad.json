@@ -1,0 +1,185 @@
+{
+ "top10_shap": [
+  "1S approved",
+  "Pensión al día",
+  "1S enrolled",
+  "Course",
+  "1S grade",
+  "Unemployment rate",
+  "1S evaluations",
+  "Edad ingreso",
+  "Modo postulación",
+  "Father's occupation"
+ ],
+ "top10_permutacion": [
+  "1S approved",
+  "1S enrolled",
+  "Pensión al día",
+  "Course",
+  "1S grade",
+  "1S credited",
+  "1S evaluations",
+  "Father's occupation",
+  "Mother's qualification",
+  "Unemployment rate"
+ ],
+ "spearman_rank_shap_vs_perm": 0.859479305740988,
+ "casos_locales": {
+  "VP_mas_seguro": {
+   "row_id": 3533,
+   "prob": 0.9998943477515488,
+   "real": "Dropout",
+   "base": 0.27831939097443215,
+   "top": [
+    {
+     "variable": "Tuition fees up to date",
+     "valor": 0.0,
+     "contribucion": 0.18014088479090182
+    },
+    {
+     "variable": "Curricular units 1st sem (approved)",
+     "valor": 0.0,
+     "contribucion": 0.14513017571527242
+    },
+    {
+     "variable": "Mother's qualification",
+     "valor": 34.0,
+     "contribucion": 0.10431005478811806
+    },
+    {
+     "variable": "Curricular units 1st sem (grade)",
+     "valor": 0.0,
+     "contribucion": 0.07549309932028575
+    },
+    {
+     "variable": "Mother's occupation",
+     "valor": 0.0,
+     "contribucion": 0.0638034195007948
+    },
+    {
+     "variable": "Father's qualification",
+     "valor": 34.0,
+     "contribucion": 0.05513250638309447
+    },
+    {
+     "variable": "Debtor",
+     "valor": 1.0,
+     "contribucion": 0.052309132301484984
+    },
+    {
+     "variable": "Course",
+     "valor": 9254.0,
+     "contribucion": 0.05160117234755726
+    }
+   ]
+  },
+  "FN_mas_lejano": {
+   "row_id": 4244,
+   "prob": 0.00222728408777412,
+   "real": "Dropout",
+   "base": 0.27831939097443215,
+   "top": [
+    {
+     "variable": "Curricular units 1st sem (approved)",
+     "valor": 12.0,
+     "contribucion": -0.32010519774515167
+    },
+    {
+     "variable": "Curricular units 1st sem (enrolled)",
+     "valor": 12.0,
+     "contribucion": 0.19423096993642724
+    },
+    {
+     "variable": "Course",
+     "valor": 171.0,
+     "contribucion": -0.16133547225683062
+    },
+    {
+     "variable": "Curricular units 1st sem (credited)",
+     "valor": 6.0,
+     "contribucion": 0.10353749269607286
+    },
+    {
+     "variable": "Unemployment rate",
+     "valor": 8.9,
+     "contribucion": -0.03434718878302871
+    },
+    {
+     "variable": "Father's occupation",
+     "valor": 5.0,
+     "contribucion": -0.01648659826672968
+    },
+    {
+     "variable": "Age at enrollment",
+     "valor": 19.0,
+     "contribucion": -0.012758608098189902
+    },
+    {
+     "variable": "Curricular units 1st sem (evaluations)",
+     "valor": 13.0,
+     "contribucion": -0.011801023494291974
+    }
+   ]
+  },
+  "FP_mas_seguro": {
+   "row_id": 2447,
+   "prob": 0.994350869822767,
+   "real": "Graduate",
+   "base": 0.27831939097443215,
+   "top": [
+    {
+     "variable": "Curricular units 1st sem (approved)",
+     "valor": 2.0,
+     "contribucion": 0.3270755888929822
+    },
+    {
+     "variable": "Curricular units 1st sem (enrolled)",
+     "valor": 11.0,
+     "contribucion": 0.18045154223113202
+    },
+    {
+     "variable": "Age at enrollment",
+     "valor": 53.0,
+     "contribucion": 0.12707724304672297
+    },
+    {
+     "variable": "Curricular units 1st sem (credited)",
+     "valor": 7.0,
+     "contribucion": 0.1093439056816948
+    },
+    {
+     "variable": "Curricular units 1st sem (without evaluations)",
+     "valor": 7.0,
+     "contribucion": -0.10064485887117763
+    },
+    {
+     "variable": "Course",
+     "valor": 9254.0,
+     "contribucion": 0.07367403525438648
+    },
+    {
+     "variable": "Unemployment rate",
+     "valor": 16.2,
+     "contribucion": 0.06517273982074046
+    },
+    {
+     "variable": "Marital status",
+     "valor": 2.0,
+     "contribucion": -0.0360315701266084
+    }
+   ]
+  }
+ },
+ "coef_top10": {
+  "Tuition fees up to date": -2.38,
+  "Curricular units 1st sem (approved)": -2.327,
+  "Father's occupation_infrequent_sklearn": -2.176,
+  "Course_171": -1.931,
+  "sin_evaluaciones_1s": 1.694,
+  "Course_9853": 1.38,
+  "Mother's qualification_34": 1.319,
+  "Course_9130": 1.015,
+  "Father's occupation_90": 0.977,
+  "Curricular units 1st sem (enrolled)": 0.97
+ }
+}

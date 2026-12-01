@@ -1,0 +1,16 @@
+{
+ "logreg_tuned": {
+  "C": 0.9727879083450457,
+  "l1_ratio": 0.7484215939144474,
+  "class_weight": null
+ },
+ "hgb_tuned": {
+  "learning_rate": 0.03746553955420714,
+  "max_iter": 600,
+  "max_leaf_nodes": 9,
+  "min_samples_leaf": 19,
+  "l2_regularization": 0.16451313564159628,
+  "max_features": 0.46435623339781196,
+  "class_weight": "balanced"
+ }
+}

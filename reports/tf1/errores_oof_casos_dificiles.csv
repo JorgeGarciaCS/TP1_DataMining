@@ -1,0 +1,21 @@
+,,row_id,p,Target,perfil,Curricular units 1st sem (enrolled),Curricular units 1st sem (evaluations),Curricular units 1st sem (approved),Curricular units 1st sem (grade),Tuition fees up to date,Debtor,Scholarship holder,Age at enrollment,Admission grade,Daytime/evening attendance
+FN_mas_lejanos,2894,3599,0.0016890181077545,Dropout,Avance completo — mayores/nocturno,11,18,11,15.090909090909092,1,0,0,23,128.2,1
+FN_mas_lejanos,238,294,0.0140587144422681,Dropout,Avance completo,6,9,5,12.0,1,0,1,19,135.6,1
+FN_mas_lejanos,3468,4333,0.0146029161148055,Dropout,Avance completo,6,8,6,12.714285714285714,1,0,1,19,135.8,1
+FN_mas_lejanos,2769,3446,0.0173445135382488,Dropout,Avance completo,6,7,6,15.714285714285714,1,0,0,19,153.5,1
+FN_mas_lejanos,2487,3105,0.0181129844800691,Dropout,Avance completo,5,8,5,15.333333333333334,1,0,0,29,130.0,1
+FN_mas_lejanos,109,130,0.0184788026126634,Dropout,Avance completo,7,9,7,13.2375,1,0,1,18,124.9,1
+FN_mas_lejanos,820,1004,0.0200609182263138,Dropout,Avance completo,6,6,6,16.5,1,0,0,18,126.6,1
+FN_mas_lejanos,1695,2117,0.0204534385054968,Dropout,Avance completo,8,8,8,12.82875,1,0,0,18,142.3,1
+FN_mas_lejanos,459,555,0.0217587291104512,Dropout,Avance completo — mayores/nocturno,14,16,14,12.428571428571429,1,0,0,25,150.0,1
+FN_mas_lejanos,302,369,0.0229411173191854,Dropout,Avance completo,8,8,7,13.414285714285716,1,0,0,18,124.8,1
+FP_mas_seguros,1789,2239,0.994054556366302,Enrolled,Sin avance académico — con problemas de pago,6,6,0,0.0,0,1,0,25,138.3,1
+FP_mas_seguros,2465,3077,0.9880967394006548,Enrolled,Sin avance académico — con problemas de pago,5,5,0,0.0,0,1,0,27,128.0,1
+FP_mas_seguros,118,142,0.983023263149504,Enrolled,Sin avance académico — con problemas de pago,5,8,0,0.0,0,1,0,22,99.7,1
+FP_mas_seguros,706,854,0.9823636800596488,Enrolled,Sin avance académico — con problemas de pago,5,12,0,0.0,0,1,0,18,120.4,1
+FP_mas_seguros,1257,1563,0.9703057845883766,Enrolled,Sin avance académico — con problemas de pago,6,11,3,12.0,0,1,0,20,140.0,1
+FP_mas_seguros,2678,3335,0.9500428531281322,Enrolled,Sin avance académico — con problemas de pago,6,7,0,0.0,1,0,0,21,132.5,1
+FP_mas_seguros,1905,2387,0.9368172904936588,Graduate,Sin avance académico — con problemas de pago,0,0,0,0.0,0,1,0,19,137.5,1
+FP_mas_seguros,797,975,0.9074400190525514,Enrolled,Sin avance académico — con problemas de pago,5,10,3,12.0,0,1,0,18,116.9,1
+FP_mas_seguros,1485,1861,0.9071246510506782,Enrolled,Sin avance académico — con problemas de pago,5,7,0,0.0,1,0,0,34,125.9,1
+FP_mas_seguros,2065,2591,0.9058895459896146,Enrolled,Sin avance académico — con problemas de pago,7,10,6,11.5,0,1,0,22,95.0,1

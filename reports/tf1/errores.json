@@ -1,0 +1,141 @@
+{
+ "umbral": 0.24072543496981172,
+ "modelo": "logreg_tuned",
+ "oof": {
+  "E1_fp_por_estado_real": {
+   "Enrolled": 273,
+   "Graduate": 191
+  },
+  "E1_tasa_fp_enrolled": 0.4319620253164557,
+  "E1_tasa_fp_graduate": 0.10790960451977401,
+  "E2_fn_n": 169,
+  "E2_fn_pct_aprobo_todo_1s": 0.5266272189349113,
+  "E2_fn_pct_pension_al_dia": 0.9940828402366864,
+  "E2_vp_pct_pension_al_dia": 0.6301652892561983,
+  "conteo": {
+   "VN": 1938,
+   "VP": 968,
+   "FP": 464,
+   "FN": 169
+  }
+ },
+ "test": {
+  "E1_fp_por_estado_real": {
+   "Enrolled": 69,
+   "Graduate": 43
+  },
+  "E1_tasa_fp_enrolled": 0.42592592592592593,
+  "E1_tasa_fp_graduate": 0.0979498861047836,
+  "E2_fn_n": 39,
+  "E2_fn_pct_aprobo_todo_1s": 0.5128205128205128,
+  "E2_fn_pct_pension_al_dia": 1.0,
+  "E2_vp_pct_pension_al_dia": 0.6,
+  "conteo": {
+   "VN": 489,
+   "VP": 245,
+   "FP": 112,
+   "FN": 39
+  }
+ },
+ "cursos_fnr_mas_alto_oof": [
+  {
+   "grupo": 9500,
+   "n": 609,
+   "desertores": 90,
+   "FNR": 0.3,
+   "FNR_IC95": "[0.22, 0.40]"
+  },
+  {
+   "grupo": 9238,
+   "n": 286,
+   "desertores": 54,
+   "FNR": 0.2962962962962963,
+   "FNR_IC95": "[0.19, 0.43]"
+  },
+  {
+   "grupo": 9773,
+   "n": 262,
+   "desertores": 77,
+   "FNR": 0.2597402597402597,
+   "FNR_IC95": "[0.17, 0.37]"
+  },
+  {
+   "grupo": 9085,
+   "n": 283,
+   "desertores": 79,
+   "FNR": 0.22784810126582278,
+   "FNR_IC95": "[0.15, 0.33]"
+  },
+  {
+   "grupo": 9853,
+   "n": 155,
+   "desertores": 66,
+   "FNR": 0.18181818181818182,
+   "FNR_IC95": "[0.11, 0.29]"
+  }
+ ],
+ "perfiles_oof": [
+  {
+   "grupo": "Avance completo",
+   "n": 2144,
+   "desertores": 290,
+   "prevalencia": 0.13526119402985073,
+   "FNR": 0.496551724137931,
+   "FNR_IC95": "[0.44, 0.55]",
+   "FPR": 0.10787486515641856,
+   "FPR_IC95": "[0.09, 0.12]"
+  },
+  {
+   "grupo": "Avance completo — mayores/nocturno",
+   "n": 512,
+   "desertores": 154,
+   "prevalencia": 0.30078125,
+   "FNR": 0.11688311688311688,
+   "FNR_IC95": "[0.08, 0.18]",
+   "FPR": 0.30446927374301674,
+   "FPR_IC95": "[0.26, 0.35]"
+  },
+  {
+   "grupo": "Sin avance académico — con problemas de pago",
+   "n": 883,
+   "desertores": 693,
+   "prevalencia": 0.7848244620611552,
+   "FNR": 0.010101010101010102,
+   "FNR_IC95": "[0.00, 0.02]",
+   "FPR": 0.8157894736842105,
+   "FPR_IC95": "[0.75, 0.86]"
+  }
+ ],
+ "perfiles_test": [
+  {
+   "grupo": "Avance completo",
+   "n": 540,
+   "desertores": 66,
+   "prevalencia": 0.12222222222222222,
+   "FNR": 0.4696969696969697,
+   "FNR_IC95": "[0.35, 0.59]",
+   "FPR": 0.10759493670886076,
+   "FPR_IC95": "[0.08, 0.14]"
+  },
+  {
+   "grupo": "Avance completo — mayores/nocturno",
+   "n": 137,
+   "desertores": 47,
+   "prevalencia": 0.34306569343065696,
+   "FNR": 0.1276595744680851,
+   "FNR_IC95": "[0.06, 0.25]",
+   "FPR": 0.35555555555555557,
+   "FPR_IC95": "[0.26, 0.46]"
+  },
+  {
+   "grupo": "Sin avance académico — con problemas de pago",
+   "n": 208,
+   "desertores": 171,
+   "prevalencia": 0.8221153846153846,
+   "FNR": 0.011695906432748537,
+   "FNR_IC95": "[0.00, 0.04]",
+   "FPR": 0.7837837837837838,
+   "FPR_IC95": "[0.63, 0.89]"
+  }
+ ]
+}

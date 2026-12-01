@@ -1,0 +1,38 @@
+{
+ "logreg_tuned": {
+  "best_params": {
+   "C": 0.9727879083450457,
+   "l1_ratio": 0.7484215939144474,
+   "class_weight": null
+  },
+  "best_inner_pr_auc": 0.8595876344140594,
+  "n_trials": 40,
+  "param_importance": {
+   "C": 0.980783243613992,
+   "class_weight": 0.01776542214457428,
+   "l1_ratio": 0.0014513342414337182
+  }
+ },
+ "hgb_tuned": {
+  "best_params": {
+   "learning_rate": 0.03746553955420714,
+   "max_iter": 600,
+   "max_leaf_nodes": 9,
+   "min_samples_leaf": 19,
+   "l2_regularization": 0.16451313564159628,
+   "max_features": 0.46435623339781196,
+   "class_weight": "balanced"
+  },
+  "best_inner_pr_auc": 0.8575044174698967,
+  "n_trials": 40,
+  "param_importance": {
+   "learning_rate": 0.5313015810853619,
+   "max_iter": 0.20797063553113465,
+   "max_features": 0.12467873211859992,
+   "min_samples_leaf": 0.07158769024911736,
+   "max_leaf_nodes": 0.051789728459673987,
+   "l2_regularization": 0.009952815286139984,
+   "class_weight": 0.0027188172699720912
+  }
+ }
+}

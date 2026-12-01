@@ -1,0 +1,40 @@
+{
+ "fecha_evaluacion": "2026-11-30T21:59:08",
+ "modelo": "logreg_tuned",
+ "version_modelo": "1.0-tf1",
+ "etapa": "tf1",
+ "n_evaluaciones_del_test_para_decision": 1,
+ "nota": "2.ª y última evaluación del test (la 1.ª fue el TP1). Modelo y umbral fijados solo con CV en train; ninguna decisión posterior usa este resultado.",
+ "test_sha256": "11c2e35b8d62671d1ca666dfa4655db7cfb9ae300f8e5ee51a909d2cfac1e0dc",
+ "modelo_sha256": "51d826bdeb82aa471ff482711245cd1272a543aeade23f7d6a856d95c7bc6081",
+ "umbral_fijado_en_train_oof": 0.24072543496981172,
+ "resultados": {
+  "pr_auc": [
+   0.8750527287290915,
+   0.8409198069988686,
+   0.9049374144225811
+  ],
+  "roc_auc": [
+   0.9150711255888073,
+   0.8918867481787232,
+   0.9364373592342256
+  ],
+  "brier": [
+   0.0970642216676327,
+   0.08415813856251937,
+   0.11053790269100107
+  ],
+  "prevalencia_test": 0.32090395480225986,
+  "punto_operacion": {
+   "umbral": 0.24072543496981172,
+   "recall": 0.8626760563380281,
+   "precision": 0.6862745098039216,
+   "f1": 0.7644305772230889,
+   "TP": 245,
+   "FP": 112,
+   "FN": 39,
+   "TN": 489,
+   "alertas_por_100_alumnos": 40.33898305084746
+  }
+ }
+}

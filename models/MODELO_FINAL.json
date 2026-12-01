@@ -1,0 +1,13 @@
+{
+ "modelo": "logreg_tuned",
+ "version": "1.0-tf1",
+ "joblib": "dropout_logreg_tuned_v1.0-tf1.joblib",
+ "meta": "dropout_logreg_tuned_v1.0-tf1.json",
+ "background": "shap_background.csv",
+ "clusterer": "perfil_clusterer_v1.0-tf1.joblib",
+ "cluster_names": {
+  "0": "Avance completo — mayores/nocturno",
+  "1": "Sin avance académico — con problemas de pago",
+  "2": "Avance completo"
+ }
+}

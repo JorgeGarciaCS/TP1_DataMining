@@ -1,0 +1,13 @@
+# Dependencias mínimas para SOLO ejecutar la app/API (imagen Docker)
+pandas==2.2.0
+numpy==1.26.4
+scipy==1.13.1
+scikit-learn==1.4.0
+joblib==1.4.2
+matplotlib==3.8.2
+shap==0.46.0
+streamlit==1.40.2
+fastapi==0.115.6
+uvicorn==0.32.1
+pydantic==2.10.3
+python-multipart==0.0.19
