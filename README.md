@@ -50,7 +50,7 @@ curl -X POST http://localhost:8000/predict/csv -F "file=@data/sample/estudiantes
 
 ## Reproducción
 ```bash
-pytest tests/                                   # fuga de datos + inferencia/API (10 tests)
+python -m pytest tests/                         # fuga de datos + inferencia/API + humo de app (15 tests)
 python -m src.evaluate_test --verify            # el test del TP1 se reproduce bit a bit
 python -m src.evaluate_test --verify --stage tf1
 python -m src.run_tf1                           # rehace TODO el TF1 (~15 min): Optuna, CV 5x5, clustering,
@@ -63,7 +63,7 @@ El test se evalúa **una sola vez por etapa** (`src/evaluate_test.py` se niega a
 ```text
 .
 ├── api/main.py                 # API FastAPI (/health, /model-info, /predict, /predict/csv, /explain)
-├── app/streamlit_app.py        # App: formulario individual, lote CSV, explicación SHAP, ficha del modelo
+├── app/                        # App Streamlit offline (streamlit_app.py, labels.py, reglas.py, fuentes)
 ├── data/
 │   ├── raw/data.csv            # original UCI (sep=';')
 │   ├── interim/train.csv       # train (3 539) — única fuente para EDA, CV y entrenamiento
@@ -74,12 +74,12 @@ El test se evalúa **una sola vez por etapa** (`src/evaluate_test.py` se niega a
 ├── models/                     # v0.1-tp1 y v1.0-tf1 (.joblib + .json), best_params, segmentador, MODELO_FINAL.json
 ├── notebooks/                  # 01 EDA · 02 preparación · 03 baseline/modelos (TP1) · 04 Optuna/MLflow ·
 │                               # 05 clustering/PCA · 06 SHAP · 07 errores · 08 test final y despliegue
-├── reports/                    # informes TP1/TF1, presentaciones, registros de test, tf1/ (tablas y figuras)
+├── reports/                    # informe_tf1.{md,pdf,docx}, informe_tp1.md, presentaciones, registros, tf1/
 ├── scripts/                    # generación de la presentación; legacy_tp1/ (no ejecutar)
 ├── src/                        # pipeline: config, data, features, pipelines, models, evaluation, experiments,
 │                               # profiles, clustering, train(_final), evaluate_test, interpret, error_analysis,
-│                               # inference, run_tf1, generate_notebooks
-├── tests/                      # no-fuga + inferencia/API
+│                               # inference, contexto_app, run_tf1, generate_notebooks
+├── tests/                      # no-fuga + inferencia/API + humo de la app (15 tests)
 ├── mlflow.db, mlartifacts/     # tracking de experimentos
 ├── Dockerfile, docker-compose.yml, requirements.txt, requirements-app.txt
 ```
